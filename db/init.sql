@@ -20,6 +20,7 @@ CREATE TABLE raw_overture_poi (
     taxonomy    jsonb,  -- replaces categories in the current schema
     brand       text,
     source      text,   -- licences differ per source, so keep it on every row
+    confidence  double precision,   -- Overture's score that the place exists, 0 to 1
     geom        geometry(Geometry, 4326)
 );
 COMMENT ON TABLE raw_overture_poi IS 'Phase 3: filled by ingest_overture.py';
@@ -33,14 +34,16 @@ CREATE TABLE stg_population_hex (
 COMMENT ON TABLE stg_population_hex IS 'Phase 3: filled by ingest_population.py';
 
 CREATE TABLE stg_poi_norm (
-    source    text,   -- 'osm' or 'overture'
-    source_id text,   -- osm_id or overture_id
-    category  text CHECK (category IN ('cafe', 'pharmacy', 'gym')),
-    name_raw  text,
-    name_norm text,
-    brand     text,
-    is_chain  boolean,
-    geom      geometry(Point, 4326),
+    source      text,   -- 'osm' or 'overture'
+    source_id   text,   -- 'node/123' for OSM, overture_id for Overture
+    category    text CHECK (category IN ('cafe', 'pharmacy', 'gym')),
+    name_raw    text,
+    name_norm   text,
+    brand       text,
+    is_chain    boolean,
+    chain_basis text,   -- 'brand', 'repeat', or NULL when not a chain
+    confidence  double precision,   -- Overture only
+    geom        geometry(Point, 4326),
     PRIMARY KEY (source, source_id)
 );
 COMMENT ON TABLE stg_poi_norm IS 'Phase 3: filled by normalize.py, one row per source place';
@@ -62,21 +65,24 @@ CREATE TABLE poi (
     name_raw    text,
     name_norm   text,
     is_chain    boolean,
-    osm_id      bigint,   -- NULL when the place is only in Overture
-    overture_id text,     -- NULL when the place is only in OSM
-    source      text,
+    chain_basis text,   -- 'brand', 'repeat', or NULL when not a chain
+    osm_ref     text,   -- 'node/123'; NULL when the place is only in Overture
+    overture_id text,   -- NULL when the place is only in OSM
+    source      text,   -- 'osm', 'overture' or 'both'
+    confidence  double precision,   -- Overture only
     hex_id      text,
     geom        geometry(Point, 4326)
 );
 COMMENT ON TABLE poi IS 'Phase 4: filled by dedupe.py, one row per real place';
 
 CREATE TABLE dedupe_audit (
-    audit_id    bigserial PRIMARY KEY,
-    osm_id      bigint,
-    overture_id text,
-    category    text,
-    distance_m  double precision,
-    name_score  double precision
+    audit_id     bigserial PRIMARY KEY,
+    osm_ref      text,
+    overture_id  text,
+    category     text,
+    distance_m   double precision,
+    name_score   double precision,   -- 0 to 100; NULL when a name is missing
+    match_reason text   -- 'name', 'brand', 'alias' or 'close_unnamed'
 );
 COMMENT ON TABLE dedupe_audit IS 'Phase 4: filled by dedupe.py, one row per merged pair';
 

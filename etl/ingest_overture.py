@@ -13,7 +13,8 @@ from common import (OVERTURE_CATEGORY_MAP, OVERTURE_PARQUET, geom_to_ewkb, get_l
 
 log = get_logger("ingest_overture")
 
-COLUMNS = ["id", "geometry", "names", "taxonomy", "brand", "sources", "operating_status"]
+COLUMNS = ["id", "geometry", "names", "taxonomy", "brand", "sources", "operating_status",
+           "confidence"]
 
 
 def to_json(value):
@@ -47,6 +48,7 @@ def main():
         "taxonomy": places["taxonomy"].map(to_json),
         "brand": places["brand"].map(brand_name),
         "source": places["sources"].map(lambda s: s[0]["dataset"] if s else None),
+        "confidence": places["confidence"],
         "geom": geom_to_ewkb(geoms),
     })
     n = replace_table("raw_overture_poi", rows)

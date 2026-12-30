@@ -1,0 +1,51 @@
+﻿category,osm_name,overture_name,distance_m,name_score,match_reason,lat,lon
+gym,H2O ladies,H2O Ladies Gym,50.0,100.0,name,29.971152,31.277733
+pharmacy,Hosny Pharmacy,Hosny Pharmacy,7.0,100.0,name,29.956517,31.26147
+pharmacy,El Ezaby Pharmacy,El Ezaby Pharmacy,30.9,100.0,name,30.040918,31.475569
+pharmacy,East Degla Pharmacy,East Degla Pharmacy,7.0,100.0,name,29.962421,31.276829
+cafe,ستاربكس,Starbucks,4.8,0.0,alias,30.00815,30.992356
+cafe,,Nile Cafe,11.6,,close_unnamed,30.048432,31.242675
+cafe,,Dunkin Donuts,13.5,,close_unnamed,30.09132,31.323985
+cafe,Kunst Gallery and Cafe,Kunst Gallery & Cafe,10.1,100.0,name,30.049914,31.242014
+pharmacy,Noha Pharmacy(صيدليه),Noha Pharmacy صيدلية نهى,25.4,100.0,name,30.021783,31.515989
+cafe,Il Pennello Ceramic Café,Il Pennello Ceramic Cafe and Restaurant,11.8,100.0,name,30.100214,31.333329
+cafe,Starbucks,Starbucks,4.9,100.0,name,29.961167,31.455955
+pharmacy,,صيدلية سامر,8.2,,close_unnamed,30.062828,31.2201
+gym,Gold's Gym,Gold's Gym Maadi,43.1,100.0,name,29.960317,31.260106
+pharmacy,النجار,صيدلية النجار,9.0,100.0,name,30.046168,31.356809
+cafe,Costa,Costa Coffee,14.0,100.0,name,29.974503,30.942454
+cafe,Quadro Cafe,Quadro Cafe,17.2,100.0,name,30.10584,31.342566
+cafe,Starbucks,Starbucks,6.4,100.0,name,30.111632,31.402117
+cafe,Hegazy Cafe,Hegazy Coffee Shop,26.8,100.0,name,30.040362,31.235166
+cafe,Monoplay,Monoplay cafe,15.6,100.0,name,30.092796,31.348468
+cafe,Cilantro,Cilantro Dokki,26.7,100.0,name,30.042285,31.198149
+cafe,Costa,Costa Maadi Grand Mall 1,5.3,100.0,name,29.965629,31.269631
+cafe,ستاربكس,ستاربكس,5.0,100.0,name,30.084395,31.638835
+cafe,مقهى المندرة,قهوة المندرة,7.1,100.0,name,29.990445,31.13433
+cafe,Brazilian Coffee Stores,Brazilian Coffee Stores,5.3,100.0,name,29.954672,31.262184
+cafe,Bennu,Bennu Cafe And Snacks,3.6,100.0,name,30.034883,31.236931
+pharmacy,صيدلية اليماني الجديدة,صيدلية اليماني الجديدة,2.9,100.0,name,29.956841,31.260908
+cafe,No. 233,Coffee 233,16.8,100.0,name,29.962715,31.278541
+cafe,Orca Cafe Madinaty,Orca cafe madinaty,21.3,100.0,name,30.072584,31.670321
+cafe,Crafted Home كرافتيد هوم,Crafted Home,15.8,100.0,name,30.051021,31.242722
+pharmacy,Boon,Boon Pharmacy,11.5,100.0,name,29.978752,31.233273
+cafe,Coffee Corner,Coffee Corner,8.7,100.0,name,29.961495,31.278535
+pharmacy,صيدلية العزبي,صيدليات العزبى,11.5,100.0,name,30.048846,31.373578
+pharmacy,صيدلية العزبي,El Ezaby Pharmacy,13.6,0.0,alias,30.073018,31.343487
+cafe,Sufi Bookstore,sufi,27.8,100.0,name,30.060245,31.222801
+cafe,Cafe Greco,Cafe Greco,14.5,100.0,name,29.955603,31.261396
+pharmacy,Mai Pharmacy,Mai Pharmacy,47.9,100.0,name,30.026402,31.496681
+pharmacy,ONE Pharmacy,ONE Pharmacy,1.8,100.0,name,30.049717,31.441486
+cafe,Social Specialty Coffee,Social Specialty Coffee,19.8,100.0,name,30.06113,31.222938
+cafe,Dancing Goat Coffee - Shades,Dancing Goat Coffee,44.2,100.0,name,30.074884,31.446271
+pharmacy,,صيدليات الليثي,2.2,,close_unnamed,30.067141,31.2222
+pharmacy,صيدلية كير,صيدليات كير,19.4,100.0,name,30.095947,31.342059
+cafe,Costa Cafe,Costa Coffee,28.9,100.0,name,30.068857,31.355678
+pharmacy,صيدليه بكرى,صيدلية الدكتور بكري,6.5,100.0,name,29.982901,31.441112
+pharmacy,صيدلية العزبى,El Ezaby Pharmacy,7.7,0.0,alias,30.016711,31.411879
+cafe,Coffee & Tea,The Coffee Bean & Tea Leaf,46.6,100.0,name,30.059901,31.223121
+cafe,ليالينا,كافيه ليالينا العمده,20.8,100.0,name,30.012638,31.176317
+gym,H2O gym,H2O Men Gym,13.2,100.0,name,29.970838,31.277112
+cafe,Vasko,Vasko,8.0,100.0,name,29.960065,31.278099
+cafe,COVA.,COVA Coffee Store,36.3,100.0,name,30.066637,31.219862
+cafe,Sun city,Sun city Cafe,6.2,100.0,name,29.956687,31.103327

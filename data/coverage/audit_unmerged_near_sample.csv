@@ -1,0 +1,51 @@
+﻿category,osm_name,overture_name,distance_m,name_score,lat,lon,matched_elsewhere
+cafe,إلدرز كافيه,Secondcupegypt,16.6,0.0,30.089852,31.347295,no
+cafe,LAVilla,Water Deep,86.1,12.0,29.969757,31.275444,no
+cafe,Kanaka,Purple,70.1,0.0,30.041276,31.203046,yes
+cafe,Hooka,La Casa Cafe,52.3,17.0,30.055057,31.334878,no
+cafe,Khaled Coffee,DODGA Cafe,38.6,18.0,29.993651,30.964099,yes
+cafe,Crafted Home كرافتيد هوم,لابوار,64.4,13.0,30.051021,31.242722,yes
+cafe,ستاربكس,Starbucks,86.7,0.0,30.098816,31.306789,no
+cafe,Kanaka,أهل كايرو,82.6,0.0,30.041276,31.203046,no
+cafe,Social Specialty Coffee,V60 -Brewed With Heart,90.9,22.0,30.06113,31.222938,yes
+cafe,وادي عمر,واحة عمر كافيه,20.1,75.0,30.064376,31.205491,no
+cafe,Coffeeshop Company,سيلنترو,84.0,0.0,29.975712,31.284228,no
+cafe,سلطنة كوفى شوب,سيتي كافيه المريوطيه,77.3,32.0,29.992855,31.148432,yes
+cafe,Kunst Gallery and Cafe,Khan Coffee,78.1,19.0,30.049914,31.242014,yes
+pharmacy,سيف,El Ezaby Pharmacy,45.2,0.0,30.084069,31.327918,yes
+cafe,سيلانترو,My Soul,56.9,0.0,30.064713,31.215795,no
+cafe,لا بيترا,Laguna,65.7,0.0,30.056279,31.19981,no
+cafe,La Poire,Social cafe,28.9,29.0,29.956825,31.26063,no
+cafe,,Galaxy Cafe and PlayStation,25.9,,29.840583,31.327312,no
+cafe,كاريبو كوفي,Dunkin Donuts,50.4,0.0,29.959998,31.250862,no
+cafe,نايل لونش,Blue Buzz,90.0,11.0,30.017359,31.22265,no
+cafe,Kapri,Kemet – كيميت Rooftop Café,37.0,17.0,30.049952,31.241865,yes
+cafe,Costa,Bay Rock,84.4,15.0,29.974503,30.942454,yes
+cafe,ديلز,Cilantro,98.4,0.0,30.059839,31.224008,no
+cafe,كافيتريه,Oregano Cafe,48.5,0.0,30.139143,31.397231,no
+cafe,,قاعة سيكادا بالزمالك,81.5,,30.060397,31.221024,no
+pharmacy,صيدلية د. لطفي علي,dr. dina salah pharmacy (صيدلية د. دينا صلاح),92.1,29.0,30.011645,31.225585,yes
+cafe,Coffee Corner,CAZACoffee,79.3,38.0,29.961495,31.278535,yes
+cafe,86 Degrees Signature Coffee,Bean Deep House,71.3,40.0,29.958908,31.259079,no
+cafe,Antique Khana,Re-live concept store and coffee,83.2,32.0,30.061125,31.222635,no
+cafe,Crumbs cupcakes & more,Rice creamery Egypt,92.2,41.0,29.958034,31.259782,no
+cafe,El Fishawi,مقهي فندق الحسين,23.8,10.0,30.04737,31.26249,no
+cafe,Gramophone,Vanta social house & eatery,70.1,23.0,30.060466,31.220466,no
+cafe,كافيتريا الحلمية,City Cafe,65.5,0.0,29.992976,31.147596,no
+cafe,Bert's cafe,Doha Cafe,49.3,0.0,30.052603,31.193477,no
+cafe,Social Specialty Coffee,90 Hills Coffee House,74.0,25.0,30.06113,31.222938,yes
+cafe,كيوفا كافيه,Secondcupegypt,18.3,0.0,30.089876,31.347295,no
+cafe,جلال كافية,Toronto Lounge,20.7,0.0,30.061372,31.349443,no
+cafe,بوشيه,قهوة الكوربة,93.8,33.0,30.091064,31.324006,no
+cafe,سلطنة كوفى شوب,City Cafe,65.1,0.0,29.992855,31.148432,yes
+cafe,Soltana,قهوة الدولي,73.4,0.0,30.075834,31.319428,no
+pharmacy,صيدلية العزبي,صيدلية الاعتصام,52.7,43.0,29.848751,31.33659,no
+cafe,Abu Auf,Blaze,95.7,33.0,30.106987,31.62842,no
+cafe,ElFishawy,ليالي الحسين cafe,41.4,0.0,30.047287,31.262287,yes
+cafe,Espresso lab,Genco,68.9,24.0,29.960349,31.276805,yes
+cafe,Abo Zeyd,Queens Cafe,50.0,14.0,29.977911,31.144724,no
+pharmacy,صيديلة د.ميرفت,صيدلية  د خلود ابو الليل,85.2,33.0,29.959515,30.929555,no
+cafe,Gharbawy Coffee,قهوة قمر الزمان المعادي ش ٩,32.1,0.0,29.952275,31.264439,no
+cafe,بوشيه,Noogom T.B.S,8.6,0.0,30.091064,31.324006,no
+cafe,Swirkies,RAF Specialty Coffee,91.7,19.0,29.960907,31.276936,no
+cafe,Al Lord Cafe,ساقية المعز,27.2,11.0,30.053167,31.26236,no

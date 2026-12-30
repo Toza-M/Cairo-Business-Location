@@ -12,6 +12,7 @@ from shapely.geometry import box
 from sqlalchemy import URL, create_engine
 
 DATA = Path("data")
+COVERAGE = DATA / "coverage"
 RAW = DATA / "raw"
 OSM_PBF = RAW / "egypt-latest.osm.pbf"
 OVERTURE_PARQUET = RAW / "overture_places_cairo_giza.parquet"
@@ -23,6 +24,7 @@ WGS84 = "EPSG:4326"   # storage
 UTM = "EPSG:32636"    # distances and areas only
 # Fixed study box: west, south, east, north. Same box as the Overture download.
 BBOX = (30.6, 29.5, 31.9, 30.4)
+H3_RESOLUTION = 8
 CATEGORIES = ["cafe", "pharmacy", "gym"]
 
 # Overture taxonomy.primary value -> our category. Similar values such as
@@ -104,6 +106,13 @@ def geom_to_ewkb(geoms):
     return shapely.to_wkb(shapely.set_srid(geoms, 4326), hex=True, include_srid=True)
 
 
+def write_review_csv(df, name):
+    """Write a CSV for manual review to data/coverage/."""
+    COVERAGE.mkdir(parents=True, exist_ok=True)
+    # utf-8-sig: without the marker, Excel shows Arabic text as garbage.
+    df.to_csv(COVERAGE / name, index=False, encoding="utf-8-sig")
+
+
 def replace_table(table, df):
     """Replace all rows of `table` with `df`, whose column names match the table.
 
@@ -111,7 +120,8 @@ def replace_table(table, df):
     """
     columns = ", ".join(df.columns)
     with get_connection() as conn, conn.cursor() as cur:
-        cur.execute(f"TRUNCATE {table}")
+        # RESTART IDENTITY keeps generated ids the same on every run.
+        cur.execute(f"TRUNCATE {table} RESTART IDENTITY")
         with cur.copy(f"COPY {table} ({columns}) FROM STDIN") as copy:
             for row in df.itertuples(index=False, name=None):
                 # None, NaN and NA all become a real NULL.
