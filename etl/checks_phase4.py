@@ -95,7 +95,8 @@ def check_facts():
 
 def check_population():
     staged = dict(rows("SELECT hex_id, population FROM stg_population_hex"))
-    hexes = dict(rows("SELECT hex_id, population FROM dim_hex"))
+    # NULLs have their own check above; count them as 0 here.
+    hexes = dict(rows("SELECT hex_id, COALESCE(population, 0) FROM dim_hex"))
     left_out = {h: p for h, p in staged.items() if h not in hexes}
     total, kept, lost = sum(staged.values()), sum(hexes.values()), sum(left_out.values())
     check("population: dim_hex + left-out cells = staging total",
