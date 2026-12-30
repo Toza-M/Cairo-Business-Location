@@ -1,0 +1,50 @@
+# Local work only: the deployed app has no database and does not use Docker.
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    container_name: cbl_db
+    env_file: .env
+    ports:
+      - "${DB_PUBLISHED_PORT}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # Runs only when the volume is empty; use `make db-reset` after editing it.
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      # Check over TCP: the temporary server that runs init.sql listens only on
+      # a socket, so the db is not reported healthy before the schema exists.
+      # $$ passes the variable to the container instead of Compose.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  etl:
+    build: ./etl
+    container_name: cbl_etl
+    env_file: .env
+    volumes:
+      - ./etl:/app/etl
+      - ./data:/app/data
+      # Export target: these files are committed for the deployed app.
+      - ./app/data:/app/app_data
+    depends_on:
+      db:
+        condition: service_healthy
+    # Stay up so scripts can run with `docker compose exec etl ...`
+    command: sleep infinity
+
+  # Placeholder. Start it with `docker compose --profile app up app`.
+  app:
+    image: python:3.11-slim
+    profiles: ["app"]
+    working_dir: /app
+    volumes:
+      - ./app:/app
+    ports:
+      - "8501:8501"
+    # The plain Python image has no Streamlit, so install it at startup.
+    command: sh -c "pip install -r requirements.txt && streamlit run streamlit_app.py"
+
+volumes:
+  pgdata:
