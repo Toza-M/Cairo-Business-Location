@@ -1,0 +1,421 @@
+level,district,source,category,n_places,n_named,n_brand
+overall,,osm,cafe,517,402,29
+overall,,osm,gym,58,46,1
+overall,,osm,pharmacy,336,257,16
+overall,,overture,cafe,5321,5321,285
+overall,,overture,gym,1257,1257,65
+overall,,overture,pharmacy,2275,2275,193
+district,(no district),osm,cafe,15,12,1
+district,(no district),osm,pharmacy,4,4,0
+district,(no district),osm,gym,0,0,0
+district,(no district),overture,cafe,137,137,7
+district,(no district),overture,pharmacy,32,32,3
+district,(no district),overture,gym,19,19,0
+district,10 Ramadan 1,osm,cafe,0,0,0
+district,10 Ramadan 1,osm,pharmacy,0,0,0
+district,10 Ramadan 1,osm,gym,0,0,0
+district,10 Ramadan 1,overture,cafe,5,5,0
+district,10 Ramadan 1,overture,pharmacy,0,0,0
+district,10 Ramadan 1,overture,gym,1,1,0
+district,10 Ramadan 2,osm,cafe,0,0,0
+district,10 Ramadan 2,osm,pharmacy,0,0,0
+district,10 Ramadan 2,osm,gym,0,0,0
+district,10 Ramadan 2,overture,cafe,2,2,0
+district,10 Ramadan 2,overture,pharmacy,1,1,0
+district,10 Ramadan 2,overture,gym,0,0,0
+district,15 Mayu,osm,cafe,0,0,0
+district,15 Mayu,osm,pharmacy,0,0,0
+district,15 Mayu,osm,gym,1,0,0
+district,15 Mayu,overture,cafe,26,26,0
+district,15 Mayu,overture,pharmacy,7,7,1
+district,15 Mayu,overture,gym,7,7,0
+district,6 October-1,osm,cafe,11,10,1
+district,6 October-1,osm,pharmacy,14,10,1
+district,6 October-1,osm,gym,1,1,0
+district,6 October-1,overture,cafe,238,238,17
+district,6 October-1,overture,pharmacy,47,47,6
+district,6 October-1,overture,gym,59,59,1
+district,6 October-2,osm,cafe,4,4,0
+district,6 October-2,osm,pharmacy,8,8,0
+district,6 October-2,osm,gym,0,0,0
+district,6 October-2,overture,cafe,83,83,2
+district,6 October-2,overture,pharmacy,64,64,3
+district,6 October-2,overture,gym,20,20,0
+district,Abdin,osm,cafe,28,15,1
+district,Abdin,osm,pharmacy,7,6,0
+district,Abdin,osm,gym,1,0,0
+district,Abdin,overture,cafe,87,87,5
+district,Abdin,overture,pharmacy,34,34,3
+district,Abdin,overture,gym,7,7,0
+district,Ain Shams,osm,cafe,3,3,0
+district,Ain Shams,osm,pharmacy,0,0,0
+district,Ain Shams,osm,gym,0,0,0
+district,Ain Shams,overture,cafe,85,85,1
+district,Ain Shams,overture,pharmacy,80,80,4
+district,Ain Shams,overture,gym,31,31,1
+district,Al Azbakiyya,osm,cafe,2,2,0
+district,Al Azbakiyya,osm,pharmacy,2,2,0
+district,Al Azbakiyya,osm,gym,0,0,0
+district,Al Azbakiyya,overture,cafe,43,43,0
+district,Al Azbakiyya,overture,pharmacy,18,18,1
+district,Al Azbakiyya,overture,gym,0,0,0
+district,Al Darb al-Ahmar,osm,cafe,5,4,0
+district,Al Darb al-Ahmar,osm,pharmacy,2,2,0
+district,Al Darb al-Ahmar,osm,gym,0,0,0
+district,Al Darb al-Ahmar,overture,cafe,16,16,0
+district,Al Darb al-Ahmar,overture,pharmacy,6,6,0
+district,Al Darb al-Ahmar,overture,gym,1,1,0
+district,Al Khalifa,osm,cafe,3,2,0
+district,Al Khalifa,osm,pharmacy,4,3,0
+district,Al Khalifa,osm,gym,0,0,0
+district,Al Khalifa,overture,cafe,162,162,5
+district,Al Khalifa,overture,pharmacy,76,76,5
+district,Al Khalifa,overture,gym,37,37,0
+district,Al Matariyya,osm,cafe,0,0,0
+district,Al Matariyya,osm,pharmacy,1,0,0
+district,Al Matariyya,osm,gym,0,0,0
+district,Al Matariyya,overture,cafe,31,31,1
+district,Al Matariyya,overture,pharmacy,15,15,1
+district,Al Matariyya,overture,gym,12,12,1
+district,Al Sahil,osm,cafe,2,2,0
+district,Al Sahil,osm,pharmacy,0,0,0
+district,Al Sahil,osm,gym,0,0,0
+district,Al Sahil,overture,cafe,58,58,0
+district,Al Sahil,overture,pharmacy,29,29,2
+district,Al Sahil,overture,gym,16,16,1
+district,Al Salam,osm,cafe,1,0,0
+district,Al Salam,osm,pharmacy,2,1,0
+district,Al Salam,osm,gym,0,0,0
+district,Al Salam,overture,cafe,45,45,0
+district,Al Salam,overture,pharmacy,45,45,2
+district,Al Salam,overture,gym,24,24,0
+district,Al Sharabiyya,osm,cafe,0,0,0
+district,Al Sharabiyya,osm,pharmacy,0,0,0
+district,Al Sharabiyya,osm,gym,0,0,0
+district,Al Sharabiyya,overture,cafe,11,11,0
+district,Al Sharabiyya,overture,pharmacy,14,14,0
+district,Al Sharabiyya,overture,gym,3,3,1
+district,Al Tibbin,osm,cafe,0,0,0
+district,Al Tibbin,osm,pharmacy,0,0,0
+district,Al Tibbin,osm,gym,0,0,0
+district,Al Tibbin,overture,cafe,1,1,0
+district,Al Tibbin,overture,pharmacy,2,2,0
+district,Al Tibbin,overture,gym,1,1,0
+district,Al Wayli,osm,cafe,1,1,0
+district,Al Wayli,osm,pharmacy,0,0,0
+district,Al Wayli,osm,gym,0,0,0
+district,Al Wayli,overture,cafe,28,28,1
+district,Al Wayli,overture,pharmacy,26,26,5
+district,Al Wayli,overture,gym,4,4,0
+district,Al Zahir,osm,cafe,0,0,0
+district,Al Zahir,osm,pharmacy,0,0,0
+district,Al Zahir,osm,gym,0,0,0
+district,Al Zahir,overture,cafe,21,21,0
+district,Al Zahir,overture,pharmacy,13,13,2
+district,Al Zahir,overture,gym,6,6,0
+district,Al Zaytun,osm,cafe,3,3,0
+district,Al Zaytun,osm,pharmacy,1,0,0
+district,Al Zaytun,osm,gym,2,2,0
+district,Al Zaytun,overture,cafe,82,82,0
+district,Al Zaytun,overture,pharmacy,56,56,3
+district,Al Zaytun,overture,gym,29,29,1
+district,Al-Aguza,osm,cafe,22,18,0
+district,Al-Aguza,osm,pharmacy,5,5,0
+district,Al-Aguza,osm,gym,5,3,0
+district,Al-Aguza,overture,cafe,157,157,8
+district,Al-Aguza,overture,pharmacy,46,46,6
+district,Al-Aguza,overture,gym,23,23,3
+district,Al-Ahram,osm,cafe,49,25,0
+district,Al-Ahram,osm,pharmacy,34,4,1
+district,Al-Ahram,osm,gym,2,2,0
+district,Al-Ahram,overture,cafe,147,147,0
+district,Al-Ahram,overture,pharmacy,59,59,3
+district,Al-Ahram,overture,gym,37,37,1
+district,Atfeh,osm,cafe,0,0,0
+district,Atfeh,osm,pharmacy,0,0,0
+district,Atfeh,osm,gym,0,0,0
+district,Atfeh,overture,cafe,0,0,0
+district,Atfeh,overture,pharmacy,0,0,0
+district,Atfeh,overture,gym,0,0,0
+district,Auseem,osm,cafe,0,0,0
+district,Auseem,osm,pharmacy,0,0,0
+district,Auseem,osm,gym,1,1,0
+district,Auseem,overture,cafe,12,12,0
+district,Auseem,overture,pharmacy,9,9,0
+district,Auseem,overture,gym,2,2,0
+district,Ayat,osm,cafe,1,1,0
+district,Ayat,osm,pharmacy,0,0,0
+district,Ayat,osm,gym,0,0,0
+district,Ayat,overture,cafe,10,10,0
+district,Ayat,overture,pharmacy,1,1,0
+district,Ayat,overture,gym,0,0,0
+district,Bab Al-Shariyya,osm,cafe,1,1,0
+district,Bab Al-Shariyya,osm,pharmacy,0,0,0
+district,Bab Al-Shariyya,osm,gym,0,0,0
+district,Bab Al-Shariyya,overture,cafe,14,14,0
+district,Bab Al-Shariyya,overture,pharmacy,8,8,1
+district,Bab Al-Shariyya,overture,gym,1,1,0
+district,Badr,osm,cafe,1,0,0
+district,Badr,osm,pharmacy,2,2,0
+district,Badr,osm,gym,1,0,0
+district,Badr,overture,cafe,21,21,0
+district,Badr,overture,pharmacy,15,15,2
+district,Badr,overture,gym,11,11,1
+district,Badrashain,osm,cafe,7,4,0
+district,Badrashain,osm,pharmacy,19,0,0
+district,Badrashain,osm,gym,1,0,0
+district,Badrashain,overture,cafe,16,16,0
+district,Badrashain,overture,pharmacy,13,13,0
+district,Badrashain,overture,gym,9,9,0
+district,Bahariya Oasis,osm,cafe,0,0,0
+district,Bahariya Oasis,osm,pharmacy,0,0,0
+district,Bahariya Oasis,osm,gym,0,0,0
+district,Bahariya Oasis,overture,cafe,0,0,0
+district,Bahariya Oasis,overture,pharmacy,0,0,0
+district,Bahariya Oasis,overture,gym,0,0,0
+district,Basatin,osm,cafe,12,10,3
+district,Basatin,osm,pharmacy,7,6,0
+district,Basatin,osm,gym,2,2,0
+district,Basatin,overture,cafe,180,180,12
+district,Basatin,overture,pharmacy,85,85,3
+district,Basatin,overture,gym,62,62,3
+district,Bulaq,osm,cafe,1,1,0
+district,Bulaq,osm,pharmacy,0,0,0
+district,Bulaq,osm,gym,0,0,0
+district,Bulaq,overture,cafe,38,38,1
+district,Bulaq,overture,pharmacy,28,28,3
+district,Bulaq,overture,gym,19,19,1
+district,Bulaq Al-DakrUr,osm,cafe,4,3,0
+district,Bulaq Al-DakrUr,osm,pharmacy,5,3,0
+district,Bulaq Al-DakrUr,osm,gym,0,0,0
+district,Bulaq Al-DakrUr,overture,cafe,53,53,0
+district,Bulaq Al-DakrUr,overture,pharmacy,27,27,2
+district,Bulaq Al-DakrUr,overture,gym,15,15,1
+district,DuqqI,osm,cafe,16,14,1
+district,DuqqI,osm,pharmacy,9,8,0
+district,DuqqI,osm,gym,1,1,0
+district,DuqqI,overture,cafe,184,184,8
+district,DuqqI,overture,pharmacy,47,47,7
+district,DuqqI,overture,gym,23,23,1
+district,Gamaliyya,osm,cafe,8,4,0
+district,Gamaliyya,osm,pharmacy,2,1,0
+district,Gamaliyya,osm,gym,0,0,0
+district,Gamaliyya,overture,cafe,40,40,0
+district,Gamaliyya,overture,pharmacy,2,2,0
+district,Gamaliyya,overture,gym,0,0,0
+district,Giza (12 km2),osm,cafe,5,3,0
+district,Giza (12 km2),osm,pharmacy,2,2,0
+district,Giza (12 km2),osm,gym,0,0,0
+district,Giza (12 km2),overture,cafe,75,75,1
+district,Giza (12 km2),overture,pharmacy,40,40,4
+district,Giza (12 km2),overture,gym,27,27,1
+district,Giza (56 km2),osm,cafe,4,0,0
+district,Giza (56 km2),osm,pharmacy,2,0,0
+district,Giza (56 km2),osm,gym,1,1,0
+district,Giza (56 km2),overture,cafe,13,13,0
+district,Giza (56 km2),overture,pharmacy,11,11,0
+district,Giza (56 km2),overture,gym,8,8,0
+district,Hadaiq Al-Qubba,osm,cafe,1,1,0
+district,Hadaiq Al-Qubba,osm,pharmacy,0,0,0
+district,Hadaiq Al-Qubba,osm,gym,0,0,0
+district,Hadaiq Al-Qubba,overture,cafe,53,53,0
+district,Hadaiq Al-Qubba,overture,pharmacy,34,34,2
+district,Hadaiq Al-Qubba,overture,gym,18,18,0
+district,Hilwan,osm,cafe,8,6,0
+district,Hilwan,osm,pharmacy,4,4,0
+district,Hilwan,osm,gym,2,2,0
+district,Hilwan,overture,cafe,177,177,2
+district,Hilwan,overture,pharmacy,74,74,2
+district,Hilwan,overture,gym,39,39,1
+district,Hwamdeia,osm,cafe,0,0,0
+district,Hwamdeia,osm,pharmacy,1,1,0
+district,Hwamdeia,osm,gym,0,0,0
+district,Hwamdeia,overture,cafe,15,15,0
+district,Hwamdeia,overture,pharmacy,19,19,0
+district,Hwamdeia,overture,gym,3,3,0
+district,Imbaba (201 km2),osm,cafe,0,0,0
+district,Imbaba (201 km2),osm,pharmacy,0,0,0
+district,Imbaba (201 km2),osm,gym,0,0,0
+district,Imbaba (201 km2),overture,cafe,7,7,0
+district,Imbaba (201 km2),overture,pharmacy,11,11,0
+district,Imbaba (201 km2),overture,gym,0,0,0
+district,Imbaba (9 km2),osm,cafe,3,3,0
+district,Imbaba (9 km2),osm,pharmacy,0,0,0
+district,Imbaba (9 km2),osm,gym,0,0,0
+district,Imbaba (9 km2),overture,cafe,65,65,0
+district,Imbaba (9 km2),overture,pharmacy,24,24,0
+district,Imbaba (9 km2),overture,gym,15,15,1
+district,Kardasa,osm,cafe,2,2,0
+district,Kardasa,osm,pharmacy,3,3,0
+district,Kardasa,osm,gym,1,1,0
+district,Kardasa,overture,cafe,49,49,0
+district,Kardasa,overture,pharmacy,36,36,1
+district,Kardasa,overture,gym,17,17,0
+district,Maadi,osm,cafe,68,63,4
+district,Maadi,osm,pharmacy,24,23,0
+district,Maadi,osm,gym,6,5,0
+district,Maadi,overture,cafe,152,152,14
+district,Maadi,overture,pharmacy,43,43,6
+district,Maadi,overture,gym,42,42,4
+district,Madinat Nasr-2,osm,cafe,1,1,0
+district,Madinat Nasr-2,osm,pharmacy,0,0,0
+district,Madinat Nasr-2,osm,gym,1,1,0
+district,Madinat Nasr-2,overture,cafe,56,56,1
+district,Madinat Nasr-2,overture,pharmacy,15,15,3
+district,Madinat Nasr-2,overture,gym,9,9,0
+district,Marg,osm,cafe,0,0,0
+district,Marg,osm,pharmacy,0,0,0
+district,Marg,osm,gym,0,0,0
+district,Marg,overture,cafe,2,2,0
+district,Marg,overture,pharmacy,0,0,0
+district,Marg,overture,gym,1,1,0
+district,Minshat Nasir,osm,cafe,0,0,0
+district,Minshat Nasir,osm,pharmacy,0,0,0
+district,Minshat Nasir,osm,gym,1,1,0
+district,Minshat Nasir,overture,cafe,10,10,0
+district,Minshat Nasir,overture,pharmacy,3,3,0
+district,Minshat Nasir,overture,gym,1,1,0
+district,Misr Al-Qadima,osm,cafe,10,3,0
+district,Misr Al-Qadima,osm,pharmacy,12,11,0
+district,Misr Al-Qadima,osm,gym,0,0,0
+district,Misr Al-Qadima,overture,cafe,48,48,0
+district,Misr Al-Qadima,overture,pharmacy,38,38,0
+district,Misr Al-Qadima,overture,gym,13,13,1
+district,Misr al-Gadida,osm,cafe,23,16,3
+district,Misr al-Gadida,osm,pharmacy,19,19,0
+district,Misr al-Gadida,osm,gym,2,2,0
+district,Misr al-Gadida,overture,cafe,251,251,17
+district,Misr al-Gadida,overture,pharmacy,87,87,12
+district,Misr al-Gadida,overture,gym,37,37,4
+district,Muski,osm,cafe,0,0,0
+district,Muski,osm,pharmacy,0,0,0
+district,Muski,osm,gym,0,0,0
+district,Muski,overture,cafe,13,13,1
+district,Muski,overture,pharmacy,8,8,0
+district,Muski,overture,gym,7,7,0
+district,Nasr City,osm,cafe,29,27,2
+district,Nasr City,osm,pharmacy,27,26,1
+district,Nasr City,osm,gym,10,9,0
+district,Nasr City,overture,cafe,597,597,30
+district,Nasr City,overture,pharmacy,303,303,28
+district,Nasr City,overture,gym,121,121,5
+district,New Cairo-1,osm,cafe,13,12,3
+district,New Cairo-1,osm,pharmacy,29,29,5
+district,New Cairo-1,osm,gym,5,5,1
+district,New Cairo-1,overture,cafe,284,284,39
+district,New Cairo-1,overture,pharmacy,86,86,21
+district,New Cairo-1,overture,gym,91,91,10
+district,New Cairo-2,osm,cafe,17,14,2
+district,New Cairo-2,osm,pharmacy,31,29,5
+district,New Cairo-2,osm,gym,1,0,0
+district,New Cairo-2,overture,cafe,124,124,15
+district,New Cairo-2,overture,pharmacy,18,18,2
+district,New Cairo-2,overture,gym,36,36,3
+district,New Cairo-3,osm,cafe,5,5,1
+district,New Cairo-3,osm,pharmacy,3,3,1
+district,New Cairo-3,osm,gym,2,1,0
+district,New Cairo-3,overture,cafe,30,30,3
+district,New Cairo-3,overture,pharmacy,23,23,0
+district,New Cairo-3,overture,gym,9,9,1
+district,Nuzha,osm,cafe,23,20,1
+district,Nuzha,osm,pharmacy,9,6,0
+district,Nuzha,osm,gym,2,2,0
+district,Nuzha,overture,cafe,297,297,21
+district,Nuzha,overture,pharmacy,120,120,14
+district,Nuzha,overture,gym,62,62,6
+district,Qasr Al-Nile,osm,cafe,18,14,0
+district,Qasr Al-Nile,osm,pharmacy,3,2,1
+district,Qasr Al-Nile,osm,gym,1,1,0
+district,Qasr Al-Nile,overture,cafe,71,71,1
+district,Qasr Al-Nile,overture,pharmacy,25,25,5
+district,Qasr Al-Nile,overture,gym,10,10,1
+district,Rud Al-Farag,osm,cafe,1,1,0
+district,Rud Al-Farag,osm,pharmacy,0,0,0
+district,Rud Al-Farag,osm,gym,0,0,0
+district,Rud Al-Farag,overture,cafe,42,42,1
+district,Rud Al-Farag,overture,pharmacy,30,30,2
+district,Rud Al-Farag,overture,gym,9,9,0
+district,Saf,osm,cafe,0,0,0
+district,Saf,osm,pharmacy,0,0,0
+district,Saf,osm,gym,0,0,0
+district,Saf,overture,cafe,3,3,0
+district,Saf,overture,pharmacy,3,3,0
+district,Saf,overture,gym,1,1,0
+district,Sayyida Zainab,osm,cafe,7,5,0
+district,Sayyida Zainab,osm,pharmacy,2,2,0
+district,Sayyida Zainab,osm,gym,0,0,0
+district,Sayyida Zainab,overture,cafe,46,46,0
+district,Sayyida Zainab,overture,pharmacy,38,38,1
+district,Sayyida Zainab,overture,gym,9,9,0
+district,Shaykh Zayed,osm,cafe,7,7,1
+district,Shaykh Zayed,osm,pharmacy,0,0,0
+district,Shaykh Zayed,osm,gym,1,0,0
+district,Shaykh Zayed,overture,cafe,156,156,25
+district,Shaykh Zayed,overture,pharmacy,38,38,5
+district,Shaykh Zayed,overture,gym,46,46,4
+district,Shroq,osm,cafe,3,1,1
+district,Shroq,osm,pharmacy,0,0,0
+district,Shroq,osm,gym,0,0,0
+district,Shroq,overture,cafe,33,33,3
+district,Shroq,overture,pharmacy,12,12,0
+district,Shroq,overture,gym,9,9,1
+district,Shubra,osm,cafe,0,0,0
+district,Shubra,osm,pharmacy,0,0,0
+district,Shubra,osm,gym,0,0,0
+district,Shubra,overture,cafe,19,19,0
+district,Shubra,overture,pharmacy,20,20,2
+district,Shubra,overture,gym,4,4,0
+district,Shubra Al-Khayma 2,osm,cafe,0,0,0
+district,Shubra Al-Khayma 2,osm,pharmacy,0,0,0
+district,Shubra Al-Khayma 2,osm,gym,0,0,0
+district,Shubra Al-Khayma 2,overture,cafe,1,1,0
+district,Shubra Al-Khayma 2,overture,pharmacy,0,0,0
+district,Shubra Al-Khayma 2,overture,gym,1,1,0
+district,Tura,osm,cafe,3,2,1
+district,Tura,osm,pharmacy,0,0,0
+district,Tura,osm,gym,0,0,0
+district,Tura,overture,cafe,21,21,3
+district,Tura,overture,pharmacy,4,4,0
+district,Tura,overture,gym,1,1,0
+district,Umraniyya,osm,cafe,8,7,0
+district,Umraniyya,osm,pharmacy,6,5,1
+district,Umraniyya,osm,gym,0,0,0
+district,Umraniyya,overture,cafe,170,170,2
+district,Umraniyya,overture,pharmacy,64,64,4
+district,Umraniyya,overture,gym,56,56,1
+district,Waraq,osm,cafe,2,2,0
+district,Waraq,osm,pharmacy,2,2,0
+district,Waraq,osm,gym,0,0,0
+district,Waraq,overture,cafe,30,30,1
+district,Waraq,overture,pharmacy,18,18,0
+district,Waraq,overture,gym,7,7,0
+district,Zamalik,osm,cafe,34,28,2
+district,Zamalik,osm,pharmacy,6,4,0
+district,Zamalik,osm,gym,0,0,0
+district,Zamalik,overture,cafe,102,102,6
+district,Zamalik,overture,pharmacy,9,9,4
+district,Zamalik,overture,gym,11,11,1
+district,Zawiyya Al-Hamra,osm,cafe,0,0,0
+district,Zawiyya Al-Hamra,osm,pharmacy,3,3,0
+district,Zawiyya Al-Hamra,osm,gym,0,0,0
+district,Zawiyya Al-Hamra,overture,cafe,23,23,0
+district,Zawiyya Al-Hamra,overture,pharmacy,17,17,0
+district,Zawiyya Al-Hamra,overture,gym,2,2,0
+district,Zemam Out (1522 km2),osm,cafe,0,0,0
+district,Zemam Out (1522 km2),osm,pharmacy,1,1,0
+district,Zemam Out (1522 km2),osm,gym,1,1,0
+district,Zemam Out (1522 km2),overture,cafe,5,5,1
+district,Zemam Out (1522 km2),overture,pharmacy,1,1,0
+district,Zemam Out (1522 km2),overture,gym,1,1,0
+district,Zemam Out (35087 km2),osm,cafe,22,20,1
+district,Zemam Out (35087 km2),osm,pharmacy,19,17,0
+district,Zemam Out (35087 km2),osm,gym,3,2,0
+district,Zemam Out (35087 km2),overture,cafe,244,244,30
+district,Zemam Out (35087 km2),overture,pharmacy,98,98,7
+district,Zemam Out (35087 km2),overture,gym,55,55,3
+district,Zemam Out (728 km2),osm,cafe,0,0,0
+district,Zemam Out (728 km2),osm,pharmacy,0,0,0
+district,Zemam Out (728 km2),osm,gym,0,0,0
+district,Zemam Out (728 km2),overture,cafe,4,4,0
+district,Zemam Out (728 km2),overture,pharmacy,0,0,0
+district,Zemam Out (728 km2),overture,gym,0,0,0
