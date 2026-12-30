@@ -1,11 +1,10 @@
 """Phase 2: count cafes, pharmacies and gyms in OSM and Overture for Cairo and Giza.
 
-Run: docker compose exec etl python etl/coverage_test.py [data_dir]
+Run: docker compose exec etl python etl/coverage_test.py
 Reads data/raw/, writes data/coverage/coverage_counts.csv and
 docs/coverage_report.md. Does not use the database.
 """
 
-import sys
 from pathlib import Path
 
 import geopandas as gpd
@@ -14,60 +13,33 @@ import pyarrow.parquet as pq
 import pyrosm
 from shapely.geometry import box
 
-# Overture taxonomy.primary value -> our category. Values that match the
-# search words but are not listed here are printed and left out: internet_cafe,
-# cafeteria, fitness_trainer and the generic sport_or_fitness_facility are not
-# clearly one of our three business types.
-OVERTURE_CATEGORY_MAP = {
-    "cafe": "cafe",
-    "coffee_shop": "cafe",
-    "pharmacy": "pharmacy",
-    "drugstore": "pharmacy",
-    "gym": "gym",
-}
-OVERTURE_SEARCH = "cafe|coffee|pharmacy|drugstore|gym|fitness"
-# Box used for the Overture download: west, south, east, north.
-OVERTURE_BBOX = (30.6, 29.5, 31.9, 30.4)
+from common import (BBOX, CATEGORIES, DATA, OSM_PBF, OVERTURE_CATEGORY_MAP, OVERTURE_PARQUET,
+                    UTM, WGS84, governorates, load_districts, osm_category)
 
-CATEGORIES = ["cafe", "pharmacy", "gym"]
+OVERTURE_SEARCH = "cafe|coffee|pharmacy|drugstore|gym|fitness"
 SOURCES = ["osm", "overture"]
-WGS84, UTM = "EPSG:4326", "EPSG:32636"
 MATCH_M = 50
 # Verdict rule: a source is usable alone if it has at least this share of the
 # combined places, and at least one place in this share of districts.
 ALONE_SHARE = 0.8
 
-DATA = Path(sys.argv[1] if len(sys.argv) > 1 else "data")
-RAW = DATA / "raw"
 CSV_OUT = DATA / "coverage" / "coverage_counts.csv"
 REPORT_OUT = Path("docs") / "coverage_report.md"
 
 
 def load_areas():
-    """Return the two governorates and all ADM2 districts."""
-    adm1 = gpd.read_file(RAW / "boundaries" / "geoBoundaries_EGY_ADM1.geojson")
-    adm2 = gpd.read_file(RAW / "boundaries" / "geoBoundaries_EGY_ADM2.geojson")
-    names = ["Cairo Governorate", "Giza Governorate"]
-    gov = adm1[adm1["shapeName"].isin(names)]
-    assert len(gov) == 2, f"expected Cairo and Giza, found {list(gov['shapeName'])}"
-    gov = gov[["shapeName", "geometry"]].rename(columns={"shapeName": "governorate"})
+    """Return the two governorates and the ADM2 districts that touch them.
 
-    # Some names repeat (Giza, Imbaba, Zemam Out), so add the area to tell them apart.
-    km2 = (adm2.to_crs(UTM).area / 1e6).round().astype(int).astype(str)
-    study = gov.union_all()
-    adm2["in_study"] = adm2.representative_point().within(study)
-    # Look for repeats only among districts that touch the study area.
-    near = adm2.intersects(study)
-    repeated = adm2["shapeName"].where(near).duplicated(keep=False) & near
-    adm2["district"] = adm2["shapeName"].where(
-        ~repeated, adm2["shapeName"] + " (" + km2 + " km2)"
-    )
-    return gov, adm2.loc[near, ["district", "in_study", "geometry"]]
+    This report covers all of Cairo and Giza; Phase 3 onwards uses the smaller
+    common.study_area().
+    """
+    gov = governorates()[["shapeName", "geometry"]].rename(columns={"shapeName": "governorate"})
+    return gov, load_districts(gov.union_all())
 
 
 def load_osm(study):
     osm = pyrosm.OSM(
-        str(RAW / "egypt-latest.osm.pbf"), bounding_box=list(study.bounds)
+        str(OSM_PBF), bounding_box=list(study.bounds)
     )
     df = osm.get_pois(
         custom_filter={
@@ -76,13 +48,9 @@ def load_osm(study):
         },
         extra_attributes=["brand", "sport"],
     )
-    # sport can hold a list such as "tennis;fitness".
-    fitness = df["sport"].fillna("").str.split(r"\s*;\s*", regex=True).map(lambda s: "fitness" in s)
-    gym = (df["leisure"] == "fitness_centre") | (
-        (df["leisure"] == "sports_centre") & fitness
-    )
-    df["category"] = df["amenity"].where(df["amenity"].isin(["cafe", "pharmacy"]))
-    df.loc[df["category"].isna() & gym, "category"] = "gym"
+    df["category"] = [
+        osm_category(*tags) for tags in zip(df["amenity"], df["leisure"], df["sport"])
+    ]
     df = df[df["category"].notna()].copy()
 
     # OSM ids are unique only within a type (node, way, relation).
@@ -96,7 +64,7 @@ def load_osm(study):
 def load_overture():
     cols = ["id", "geometry", "names", "brand", "sources", "taxonomy",
             "confidence", "operating_status"]
-    t = pq.read_table(RAW / "overture_places_cairo_giza.parquet", columns=cols).to_pandas()
+    t = pq.read_table(OVERTURE_PARQUET, columns=cols).to_pandas()
     t["raw_category"] = t["taxonomy"].map(lambda x: x["primary"] if x else None)
 
     found = t.loc[t["raw_category"].str.contains(OVERTURE_SEARCH, na=False), "raw_category"]
@@ -259,7 +227,7 @@ def write_report(places, overall, tables, stats):
         *[verdict(c, o, tables) for c, o in overall.items()],
         "## Limits",
         "\n".join([
-            f"- The Overture download covers {OVERTURE_BBOX} (west, south, east, north), but Giza "
+            f"- The Overture download covers {BBOX} (west, south, east, north), but Giza "
             f"reaches further south and west. {stats['osm_outside']} OSM places lie in the study "
             "area outside that box, where Overture could not be counted. These districts are partly "
             f"or fully outside it, so their low counts may not be real: {stats['outside_box']}.",
@@ -313,10 +281,10 @@ def main():
     tables = {c: district_table(places, study_districts, c) for c in CATEGORIES}
 
     ovt = places[places["source"] == "overture"]
-    west, south, east, north = OVERTURE_BBOX
+    west, south, east, north = BBOX
     # Share of each study district that the Overture download covers.
     ranked = districts[districts["in_study"]].set_index("district").to_crs(UTM)
-    dl_box = gpd.GeoSeries([box(*OVERTURE_BBOX)], crs=WGS84).to_crs(UTM).iloc[0]
+    dl_box = gpd.GeoSeries([box(*BBOX)], crs=WGS84).to_crs(UTM).iloc[0]
     covered = ranked.intersection(dl_box).area / ranked.area
     outside = covered[covered < 0.99].sort_values()
     osm = places[places["source"] == "osm"]

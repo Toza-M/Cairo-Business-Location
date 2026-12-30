@@ -16,7 +16,8 @@ COMMENT ON TABLE raw_osm_poi IS 'Phase 3: filled by ingest_osm.py';
 CREATE TABLE raw_overture_poi (
     overture_id text,
     names       jsonb,
-    categories  jsonb,
+    categories  jsonb,  -- older Overture schema; NULL for current files
+    taxonomy    jsonb,  -- replaces categories in the current schema
     brand       text,
     source      text,   -- licences differ per source, so keep it on every row
     geom        geometry(Geometry, 4326)
@@ -30,6 +31,19 @@ CREATE TABLE stg_population_hex (
     population double precision
 );
 COMMENT ON TABLE stg_population_hex IS 'Phase 3: filled by ingest_population.py';
+
+CREATE TABLE stg_poi_norm (
+    source    text,   -- 'osm' or 'overture'
+    source_id text,   -- osm_id or overture_id
+    category  text CHECK (category IN ('cafe', 'pharmacy', 'gym')),
+    name_raw  text,
+    name_norm text,
+    brand     text,
+    is_chain  boolean,
+    geom      geometry(Point, 4326),
+    PRIMARY KEY (source, source_id)
+);
+COMMENT ON TABLE stg_poi_norm IS 'Phase 3: filled by normalize.py, one row per source place';
 
 -- Core layer ----------------------------------------------------------------
 
@@ -89,6 +103,7 @@ COMMENT ON TABLE fact_hex_category IS 'Phase 4: filled by aggregate.py';
 
 CREATE INDEX raw_osm_poi_geom_idx      ON raw_osm_poi      USING gist (geom);
 CREATE INDEX raw_overture_poi_geom_idx ON raw_overture_poi USING gist (geom);
+CREATE INDEX stg_poi_norm_geom_idx     ON stg_poi_norm     USING gist (geom);
 CREATE INDEX dim_hex_geom_idx          ON dim_hex          USING gist (geom);
 CREATE INDEX poi_geom_idx              ON poi              USING gist (geom);
 
