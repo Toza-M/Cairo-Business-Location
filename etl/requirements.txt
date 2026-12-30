@@ -1,0 +1,14 @@
+pandas
+geopandas
+shapely
+pyproj
+pyrosm
+h3
+rasterio
+pyarrow
+rapidfuzz
+psycopg[binary]
+sqlalchemy
+duckdb
+python-dotenv
+tqdm

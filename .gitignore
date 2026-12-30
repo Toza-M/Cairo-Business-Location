@@ -221,3 +221,26 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- Cairo Business Location ---
+# Secrets: never commit .env files, only the example
+.env
+.env.*
+!.env.example
+
+# Large downloads and local database files
+data/raw/
+pgdata/
+*.pbf
+*.tif
+
+# Local caches
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+.DS_Store
+
+# Exported files are committed: the deployed app reads them from the repo.
+# Keep this rule last so it overrides everything above.
+!app/data/
+!app/data/**
