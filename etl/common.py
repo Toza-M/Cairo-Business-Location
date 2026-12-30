@@ -24,6 +24,7 @@ WGS84 = "EPSG:4326"   # storage
 UTM = "EPSG:32636"    # distances and areas only
 # Fixed study box: west, south, east, north. Same box as the Overture download.
 BBOX = (30.6, 29.5, 31.9, 30.4)
+H3_RESOLUTION = 8
 CATEGORIES = ["cafe", "pharmacy", "gym"]
 
 # Overture taxonomy.primary value -> our category. Similar values such as

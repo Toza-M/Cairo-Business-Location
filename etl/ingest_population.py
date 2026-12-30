@@ -9,12 +9,11 @@ from rasterio.windows import from_bounds
 from rasterio.windows import transform as window_transform
 from shapely.geometry import box
 
-from common import (BBOX, DATA, POPULATION_TIF, RAW, UTM, get_logger, governorates,
+from common import (BBOX, DATA, H3_RESOLUTION, POPULATION_TIF, RAW, UTM, get_logger, governorates,
                     load_districts, replace_table)
 
 log = get_logger("ingest_population")
 
-H3_RESOLUTION = 8
 DISTRICT_CSV = DATA / "coverage" / "population_by_district.csv"
 OFFICIAL_CSV = RAW / "official_population.csv"
 
