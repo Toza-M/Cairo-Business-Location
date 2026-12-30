@@ -15,8 +15,11 @@ MIN_NAME_SCORE = 80          # rapidfuzz token_set_ratio, 0 to 100
 MAX_UNNAMED_DISTANCE_M = 15  # stricter limit when a name is missing
 MIN_ALIAS_COUNT = 3          # places seen side by side to learn a spelling alias
 
+MIN_OVERTURE_CONFIDENCE = 0.5  # below this, an Overture-only place is low confidence
+
 NEAR_MISS_DISTANCE_M = 100   # for the unmerged audit sample
 SAMPLE_SIZE = 50
+SPOTCHECK_SIZE = 20
 SAMPLE_SEED = 42             # same audit sample on every run
 
 
@@ -125,6 +128,10 @@ def build_poi(places, merged):
 
     poi = pd.concat([both, single.drop(columns="source_id")], ignore_index=True)
     poi["is_chain"] = poi["chain_basis"].notna()
+    # A place that OSM also lists is confirmed, whatever its Overture score.
+    poi["low_confidence"] = (
+        (poi["source"] == "overture") & (poi["confidence"] < MIN_OVERTURE_CONFIDENCE)
+    )
     # chain_basis already carries what we need from the brand; poi has no brand column.
     return poi.drop(columns="brand")
 
@@ -161,6 +168,18 @@ def write_audit_samples(places, merged):
     write_review_csv(out, "audit_unmerged_near_sample.csv")
 
 
+def write_spotcheck(poi):
+    """List random low-confidence places with a map link, for a check by hand."""
+    low = poi[poi["low_confidence"]]
+    sample = low.sample(min(SPOTCHECK_SIZE, len(low)), random_state=SAMPLE_SEED)
+    lat, lon = sample["geom"].map(lambda p: p.y), sample["geom"].map(lambda p: p.x)
+    out = sample[["category", "name_raw", "confidence"]].assign(
+        confidence=sample["confidence"].round(3), lat=lat.round(6), lon=lon.round(6))
+    out["link"] = [f"https://www.openstreetmap.org/?mlat={a}&mlon={b}#map=19/{a}/{b}"
+                   for a, b in zip(out["lat"], out["lon"])]
+    write_review_csv(out, "lowconf_spotcheck.csv")
+
+
 def main():
     places = load_places()
     pairs = nearby_pairs(places, MAX_DISTANCE_M)
@@ -186,6 +205,7 @@ def main():
         "match_reason": merged["match_reason"].values,
     }))
     write_audit_samples(places, merged)
+    write_spotcheck(poi)
 
     n = places["source"].value_counts()
     log.info("%d OSM + %d Overture - %d merged = %d poi rows",
@@ -196,9 +216,8 @@ def main():
     log.info("poi rows:\n%s",
              poi.groupby(["category", "source"]).size().unstack(fill_value=0).to_string())
     log.info("poi chains by basis: %s", poi["chain_basis"].value_counts().to_dict())
-    low = poi[(poi["source"] == "overture") & (poi["confidence"] < 0.5)]
-    log.info("Overture-only places with confidence below 0.5: %s",
-             low["category"].value_counts().to_dict())
+    log.info("Overture-only places with confidence below %s: %s", MIN_OVERTURE_CONFIDENCE,
+             poi.loc[poi["low_confidence"], "category"].value_counts().to_dict())
 
 
 if __name__ == "__main__":

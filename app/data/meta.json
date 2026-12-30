@@ -1,0 +1,36 @@
+{
+  "export_date": "2026-12-30T09:59:15+00:00",
+  "git_commit": "26d66a5efa4aa9517bae714e759289741ac2d27d",
+  "files": {
+    "hex_geometry.parquet": {
+      "rows": 10205,
+      "bytes": 672372
+    },
+    "hex_metrics.parquet": {
+      "rows": 30615,
+      "bytes": 390033
+    },
+    "poi.parquet": {
+      "rows": 9574,
+      "bytes": 471759
+    }
+  },
+  "source_versions": {
+    "geofabrik_file_modified": "2026-12-30T09:12:36+00:00",
+    "worldpop_file": "egy_pop_2024_UC_100m_R2024A_v1.tif",
+    "overture_release": "2026-12-16.0"
+  },
+  "thresholds": {
+    "match_distance_m": 50,
+    "name_similarity": 80,
+    "close_unnamed_m": 15,
+    "repeat_chain_count": 3,
+    "MIN_OVERTURE_CONFIDENCE": 0.5
+  },
+  "attribution": [
+    "(c) OpenStreetMap contributors (ODbL)",
+    "Overture Maps Foundation",
+    "WorldPop",
+    "geoBoundaries"
+  ]
+}

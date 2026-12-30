@@ -93,6 +93,31 @@ def check_facts():
                            AND ring2_chain + ring2_independent = ring2_total, false)""")
 
 
+def check_high_confidence():
+    check_none("poi: low_confidence follows its rule", """
+        SELECT count(*) FROM poi WHERE low_confidence IS DISTINCT FROM
+            (source = 'overture' AND COALESCE(confidence < 0.5, false))""")
+    kept = dict(rows("SELECT category, count(*) FROM poi JOIN dim_hex USING (hex_id) "
+                     "WHERE NOT low_confidence GROUP BY 1"))
+    in_fact = dict(rows("SELECT category, sum(n_total_hc)::int FROM fact_hex_category GROUP BY 1"))
+    check("fact: _hc totals equal high-confidence poi rows", kept == in_fact, f"{in_fact}")
+    check_none("fact: every _hc count is present and <= its full count", """
+        SELECT count(*) FROM fact_hex_category
+        WHERE NOT COALESCE(
+            n_total_hc <= n_total AND n_chain_hc <= n_chain AND n_independent_hc <= n_independent
+            AND ring1_total_hc <= ring1_total AND ring1_chain_hc <= ring1_chain
+            AND ring1_independent_hc <= ring1_independent
+            AND ring2_total_hc <= ring2_total AND ring2_chain_hc <= ring2_chain
+            AND ring2_independent_hc <= ring2_independent, false)""")
+    check_none("fact: _hc chain + independent = total, and rings grow outward", """
+        SELECT count(*) FROM fact_hex_category
+        WHERE NOT COALESCE(
+            n_chain_hc + n_independent_hc = n_total_hc
+            AND ring1_chain_hc + ring1_independent_hc = ring1_total_hc
+            AND ring2_chain_hc + ring2_independent_hc = ring2_total_hc
+            AND ring1_total_hc >= n_total_hc AND ring2_total_hc >= ring1_total_hc, false)""")
+
+
 def check_population():
     staged = dict(rows("SELECT hex_id, population FROM stg_population_hex"))
     # NULLs have their own check above; count them as 0 here.
@@ -114,6 +139,7 @@ def main():
     check_poi()
     check_hexes()
     check_facts()
+    check_high_confidence()
     check_population()
     print(f"\n{len(failed)} check(s) failed" if failed else "\nAll checks passed")
     sys.exit(1 if failed else 0)

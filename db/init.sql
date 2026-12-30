@@ -70,6 +70,7 @@ CREATE TABLE poi (
     overture_id text,   -- NULL when the place is only in OSM
     source      text,   -- 'osm', 'overture' or 'both'
     confidence  double precision,   -- Overture only
+    low_confidence boolean,   -- only in Overture, with confidence below 0.5
     hex_id      text,
     geom        geometry(Point, 4326)
 );
@@ -87,6 +88,7 @@ CREATE TABLE dedupe_audit (
 COMMENT ON TABLE dedupe_audit IS 'Phase 4: filled by dedupe.py, one row per merged pair';
 
 -- ring1_* and ring2_* are sums over the hexagon plus its H3 neighbours.
+-- _hc = high confidence: the same counts without low-confidence places.
 CREATE TABLE fact_hex_category (
     hex_id            text,
     category          text,
@@ -101,6 +103,15 @@ CREATE TABLE fact_hex_category (
     ring2_chain       int,
     ring2_independent int,
     ring2_population  double precision,
+    n_total_hc           int,
+    n_chain_hc           int,
+    n_independent_hc     int,
+    ring1_total_hc       int,
+    ring1_chain_hc       int,
+    ring1_independent_hc int,
+    ring2_total_hc       int,
+    ring2_chain_hc       int,
+    ring2_independent_hc int,
     PRIMARY KEY (hex_id, category)
 );
 COMMENT ON TABLE fact_hex_category IS 'Phase 4: filled by aggregate.py';
