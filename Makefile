@@ -56,5 +56,6 @@ build-hex:
 aggregate:
 	$(RUN)/aggregate.py
 
+# The container has no git, so pass in the commit hash for meta.json.
 export:
-	$(RUN)/export.py
+	docker compose exec -e GIT_COMMIT=$(shell git rev-parse HEAD) etl python etl/export.py
