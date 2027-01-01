@@ -1,6 +1,0 @@
-# Compose merges this file into docker-compose.yml automatically.
-# It lets etl/coverage_test.py write its report to docs/.
-services:
-  etl:
-    volumes:
-      - ./docs:/app/docs

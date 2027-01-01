@@ -26,6 +26,8 @@ services:
     volumes:
       - ./etl:/app/etl
       - ./data:/app/data
+      # coverage_test.py writes its report here.
+      - ./docs:/app/docs
       # Export target: these files are committed for the deployed app.
       - ./app/data:/app/app_data
     depends_on:
